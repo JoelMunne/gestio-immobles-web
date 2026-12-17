@@ -1,0 +1,1434 @@
+/*
+ * Estils de tota l'aplicació.
+ *
+ * La idea: cada pàgina porta el títol en una placa esmaltada, com les dels números
+ * de carrer, amb un color per secció. La resta és blanca i tranquil·la.
+ *
+ *   Ordinador   més de 1100px   taules completes
+ *   Tauleta     fins a 1100px   les taules amples passen a targetes
+ *   Mòbil       fins a 700px    totes les taules passen a targetes i el menú baixa a sota
+ *
+ * Si canvies aquestes mides, canvia-les també a AMPLADES de js/components.js.
+ */
+
+@font-face {
+    font-family: "Archivo";
+    src: url("lletra/archivo.woff2") format("woff2");
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+}
+
+:root {
+    --fons: #f1f4f5;
+    --paper: #ffffff;
+    --tinta: #16232b;
+    --tinta-suau: #52626b;
+    --linia: #dbe2e5;
+    --linia-forta: #87949b;
+    --mao: #a5382a;
+    --verd: #23694a;
+    --destacat: #fff5d6;
+    --placa: #22343d;
+    --placa-clara: #e8edef;
+    --marge: 28px;
+}
+
+[data-seccio="immobles"] {
+    --placa: #1d5475;
+    --placa-clara: #e4eef4;
+}
+
+[data-seccio="comptes"] {
+    --placa: #2b6a4d;
+    --placa-clara: #e5f0ea;
+}
+
+[data-seccio="documents"] {
+    --placa: #8a5714;
+    --placa-clara: #f6eddf;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    font: 400 15px/1.45 "Archivo", Arial, sans-serif;
+    color: var(--tinta);
+    background: var(--fons);
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+h1,
+h2 {
+    font-stretch: 108%;
+    font-weight: 650;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+h2 {
+    font-size: 1.25rem;
+}
+
+button,
+input,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid #e0a32e;
+    outline-offset: 2px;
+}
+
+.icona {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- Barra superior ---------- */
+
+.barra {
+    display: flex;
+    align-items: center;
+    gap: 8px 32px;
+    padding: 0 var(--marge);
+    min-height: 60px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--linia);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-weight: 650;
+    color: inherit;
+    text-decoration: none;
+}
+
+.navegacio {
+    display: flex;
+    align-self: stretch;
+    gap: 4px;
+}
+
+.navegacio a {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 13px;
+    color: var(--tinta-suau);
+    text-decoration: none;
+    border-block: 3px solid transparent;
+}
+
+.navegacio a:hover {
+    color: var(--tinta);
+    background: var(--fons);
+}
+
+.navegacio a[aria-current] {
+    color: var(--placa);
+    font-weight: 650;
+    border-bottom-color: var(--placa);
+}
+
+.usuari {
+    margin-left: auto;
+    display: flex;
+    gap: 4px;
+}
+
+.usuari form {
+    display: flex;
+}
+
+.boto-barra {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 11px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--tinta-suau);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boto-barra:hover {
+    color: var(--tinta);
+    background: var(--fons);
+}
+
+/* ---------- Placa amb el títol de la pàgina ---------- */
+
+.placa {
+    position: relative;
+    margin: 22px var(--marge) 0;
+    padding: 24px 32px 26px;
+    color: #ffffff;
+    background: var(--placa);
+    border-radius: 14px;
+    corner-shape: bevel;
+}
+
+/* El filet blanc de les plaques esmaltades. */
+.placa::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1.5px solid rgb(255 255 255 / 0.6);
+    border-radius: 10px;
+    corner-shape: bevel;
+    pointer-events: none;
+}
+
+.placa h1 {
+    font-size: clamp(1.3rem, 0.9rem + 1.3vw, 1.9rem);
+    overflow-wrap: anywhere;
+}
+
+.enrere {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: -6px 0 4px -8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: #ffffff;
+    text-decoration: none;
+    position: relative;
+    z-index: 1;
+}
+
+.enrere:hover {
+    background: rgb(255 255 255 / 0.16);
+}
+
+/* ---------- Contingut ---------- */
+
+.main-content {
+    flex: 1;
+    padding: 20px var(--marge) 28px;
+}
+
+.panell {
+    min-width: 0;
+    padding: 22px 24px 24px;
+    background: var(--paper);
+    border: 1px solid var(--linia);
+    border-radius: 8px;
+}
+
+.pila {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+}
+
+.fitxa {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 20px;
+}
+
+.dades-immoble {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    overflow-wrap: anywhere;
+}
+
+.dades-immoble h2 {
+    margin-bottom: 2px;
+}
+
+.dades-immoble strong {
+    display: block;
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--tinta-suau);
+}
+
+.footer {
+    padding: 0 var(--marge) 18px;
+    font-size: 13px;
+    color: var(--tinta-suau);
+}
+
+.enllac {
+    color: var(--placa);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: 3px;
+}
+
+.enllac:hover {
+    text-decoration-color: currentColor;
+}
+
+/* ---------- Botons ---------- */
+
+.boto {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 7px 14px;
+    font-weight: 550;
+    text-align: center;
+    text-decoration: none;
+    color: var(--tinta);
+    background: var(--paper);
+    border: 1px solid var(--linia-forta);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.boto:hover,
+.boto[aria-expanded="true"] {
+    background: var(--placa-clara);
+    border-color: var(--placa);
+}
+
+.boto-principal {
+    color: #ffffff;
+    background: var(--placa);
+    border-color: var(--placa);
+}
+
+.boto-principal:hover {
+    color: #ffffff;
+    background: color-mix(in srgb, var(--placa) 84%, black);
+}
+
+/* Botons petits de les files, només amb el dibuix */
+.table-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.accio {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--tinta-suau);
+    cursor: pointer;
+}
+
+.accio:hover {
+    color: var(--placa);
+    background: var(--placa-clara);
+}
+
+.accio.perill:hover {
+    color: var(--mao);
+    background: #faeae7;
+}
+
+.accio:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+@media (hover: hover) {
+    .accio:hover::after {
+        content: attr(data-etiqueta);
+        position: absolute;
+        right: 0;
+        bottom: calc(100% + 5px);
+        z-index: 5;
+        padding: 5px 9px;
+        font-size: 13px;
+        line-height: 1.3;
+        white-space: nowrap;
+        color: #ffffff;
+        background: var(--tinta);
+        border-radius: 5px;
+        pointer-events: none;
+    }
+}
+
+/* ---------- Portada ---------- */
+
+.portada {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.porta {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #ffffff;
+    background: var(--placa);
+    text-decoration: none;
+    border-radius: 14px;
+    corner-shape: bevel;
+}
+
+.porta img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    max-height: 46vh;
+    object-fit: cover;
+}
+
+.porta-nom {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 19px 26px 21px;
+    font-size: 1.3rem;
+    font-weight: 650;
+    font-stretch: 108%;
+    line-height: 1.2;
+}
+
+.porta-nom .icona {
+    width: 26px;
+    height: 26px;
+}
+
+.porta:hover {
+    background: color-mix(in srgb, var(--placa) 84%, black);
+}
+
+.porta-baixa {
+    justify-content: center;
+}
+
+.descarregues {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-block: 14px;
+}
+
+.descarregues label {
+    font-weight: 550;
+}
+
+.descarregues select {
+    margin-right: auto;
+}
+
+/* ---------- Barra de cada llista ---------- */
+
+.menus {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 16px;
+}
+
+.menus h2 {
+    flex: 1 1 260px;
+}
+
+.pista {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 400;
+    font-stretch: 100%;
+    color: var(--tinta-suau);
+}
+
+.menus2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.menus2 label {
+    color: var(--tinta-suau);
+}
+
+/* ---------- Camps ---------- */
+
+select,
+input:not([type="file"], [type="hidden"]) {
+    min-width: 0;
+    min-height: 40px;
+    padding: 7px 11px;
+    background-color: var(--paper);
+    border: 1px solid var(--linia-forta);
+    border-radius: 6px;
+}
+
+select {
+    appearance: none;
+    padding-right: 34px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2352626b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+    text-overflow: ellipsis;
+}
+
+select:hover,
+input:not([type="file"], [type="hidden"]):hover {
+    border-color: var(--placa);
+}
+
+::placeholder {
+    color: #6b7a82;
+    opacity: 1;
+}
+
+/* ---------- Filtres ---------- */
+
+.animacio-filtre {
+    display: none;
+}
+
+.animacio-filtre.active {
+    display: block;
+    margin-bottom: 18px;
+}
+
+.filters-panel {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px 16px;
+    padding: 16px 18px 18px;
+    background: var(--placa-clara);
+    border-radius: 8px;
+}
+
+.filter-group {
+    display: grid;
+    gap: 5px;
+    align-content: end;
+}
+
+.filter-group label {
+    font-size: 14px;
+    font-weight: 550;
+}
+
+.button-container {
+    display: flex;
+    align-items: end;
+    gap: 8px;
+}
+
+.button-container .boto {
+    flex: 1;
+    padding-inline: 6px;
+}
+
+/* ---------- Taules ---------- */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--linia);
+}
+
+th {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--tinta-suau);
+}
+
+thead th {
+    vertical-align: bottom;
+    border-bottom: 2px solid var(--placa);
+}
+
+td {
+    font-size: 14px;
+    font-stretch: 94%;
+    line-height: 1.35;
+}
+
+tbody tr:hover td {
+    background-color: #f6f9fa;
+}
+
+tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+/* Les columnes de text lliure poden portar adreces web molt llargues. */
+td[data-paper="ample"] {
+    overflow-wrap: anywhere;
+}
+
+.fila-enllac {
+    cursor: pointer;
+}
+
+.fila-enllac > td:last-child {
+    cursor: default;
+}
+
+.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+td.num {
+    white-space: nowrap;
+    font-stretch: 100%;
+}
+
+.data {
+    white-space: nowrap;
+}
+
+td.ingres,
+td.despesa,
+td.saldo {
+    font-weight: 600;
+}
+
+td.ingres {
+    color: var(--verd);
+}
+
+td.despesa {
+    color: var(--mao);
+}
+
+.estat {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 13px;
+    line-height: 1.35;
+    border-radius: 4px;
+    background: #e6f1eb;
+    color: #1d5a3f;
+}
+
+.estat-pendent {
+    background: #fbe9e5;
+    color: #8f2c1f;
+}
+
+.estat-repercutible {
+    background: #fdf0d2;
+    color: #6d4a08;
+}
+
+.sense-fitxer {
+    font-size: 13px;
+    color: var(--tinta-suau);
+}
+
+/* Resums econòmics */
+
+.taula-resum,
+.taula-resum-banc {
+    margin-top: 10px;
+}
+
+.taula-resum-banc {
+    max-width: 820px;
+}
+
+.taula-resum-banc tr:first-child th {
+    color: var(--tinta-suau);
+    border-bottom: 2px solid var(--placa);
+}
+
+tbody th {
+    color: var(--tinta);
+    white-space: nowrap;
+}
+
+tbody tr td.resum-highlight,
+tbody tr:hover td.resum-highlight {
+    font-weight: 650;
+    background-color: var(--destacat);
+}
+
+/* Transacció a la qual s'arriba des d'un compte bancari */
+
+.transaccio-ressaltada td {
+    animation: ressalt-transaccio 4.5s ease-out;
+}
+
+@keyframes ressalt-transaccio {
+    0%,
+    70% {
+        background-color: #ffe89a;
+    }
+
+    100% {
+        background-color: transparent;
+    }
+}
+
+/* ---------- Formularis d'afegir i modificar ---------- */
+
+.pagina-formulari {
+    max-width: 900px;
+}
+
+.formulari {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+}
+
+/* Cada fila porta etiqueta, camp, etiqueta, camp: l'etiqueta queda a sobre del camp. */
+.formulari :is(.tipus_operacio, .info) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    gap: 5px 20px;
+}
+
+.formulari .fitxers2 {
+    display: grid;
+    gap: 5px;
+}
+
+.formulari label,
+.formulari-acces label {
+    align-self: end;
+    font-size: 14px;
+    font-weight: 550;
+}
+
+.formulari :is(select, input:not([type="file"])) {
+    width: 100%;
+}
+
+.formulari .fitxers {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 14px 16px;
+    background: var(--placa-clara);
+    border-radius: 6px;
+}
+
+.formulari .fitxers a {
+    color: var(--placa);
+    font-weight: 600;
+}
+
+input[type="file"] {
+    width: 100%;
+    font-size: 14px;
+}
+
+::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 14px;
+    font: 550 14px "Archivo", Arial, sans-serif;
+    color: var(--tinta);
+    background: var(--paper);
+    border: 1px solid var(--linia-forta);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.formulari button[type="submit"] {
+    justify-self: start;
+    min-height: 44px;
+    padding: 9px 26px;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--placa);
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.formulari button[type="submit"]:hover {
+    background: color-mix(in srgb, var(--placa) 84%, black);
+}
+
+/* ---------- Entrar i el meu compte ---------- */
+
+.pagina-acces {
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.caixa-acces {
+    width: 100%;
+    max-width: 420px;
+    overflow: hidden;
+    background: var(--paper);
+    border: 1px solid var(--linia);
+    border-radius: 14px;
+    corner-shape: bevel;
+}
+
+.caixa-dibuix {
+    display: block;
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    object-position: 35% 100%;
+}
+
+.caixa-cos {
+    display: grid;
+    gap: 16px;
+    padding: 26px 30px 32px;
+    overflow-wrap: anywhere;
+}
+
+.caixa-cos h1 {
+    font-size: 1.45rem;
+}
+
+.formulari-acces {
+    display: grid;
+    gap: 5px;
+}
+
+.formulari-acces label:not(:first-of-type) {
+    margin-top: 10px;
+}
+
+.formulari-acces input:not([hidden], [type="hidden"]) {
+    width: 100%;
+    min-height: 46px;
+    font-size: 16px;
+}
+
+.boto-acces {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    margin-top: 16px;
+    padding: 11px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+    text-align: center;
+    text-decoration: none;
+    color: #ffffff;
+    background: #22343d;
+    border: 1px solid #22343d;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.boto-acces:hover {
+    background: #16232b;
+}
+
+.boto-secundari {
+    margin-top: 0;
+    color: var(--tinta);
+    background: var(--paper);
+    border-color: var(--linia-forta);
+}
+
+.boto-secundari:hover {
+    background: var(--fons);
+}
+
+.separador {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--tinta-suau);
+}
+
+.separador::before,
+.separador::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--linia);
+}
+
+.missatge {
+    padding: 11px 14px;
+    border-radius: 6px;
+    background: var(--placa-clara);
+}
+
+.missatge-error {
+    background: #fbe9e5;
+    color: #8f2c1f;
+}
+
+.avis-provisional {
+    margin-bottom: 20px;
+}
+
+.avis-provisional a {
+    color: inherit;
+    font-weight: 650;
+}
+
+.missatge-be {
+    background: #e6f1eb;
+    color: #1d5a3f;
+}
+
+.compte {
+    max-width: 560px;
+}
+
+.compte > div,
+.compte .panell {
+    display: grid;
+    gap: 14px;
+}
+
+.compte label + input + .boto-secundari {
+    margin-top: 10px;
+}
+
+/* ---------- Connexió, usuaris i importació ---------- */
+
+[hidden] {
+    display: none !important;
+}
+
+.boto-text {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--placa);
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.passos {
+    display: grid;
+    gap: 22px;
+    margin: 0;
+    padding-left: 22px;
+}
+
+.passos li::marker {
+    font-weight: 650;
+}
+
+.passos h2 {
+    font-size: 1.1rem;
+}
+
+.passos li > p {
+    margin: 5px 0 10px;
+}
+
+.qr svg {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin: 0 auto 14px;
+}
+
+.connexio-nova {
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+}
+
+.usuaris {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.usuaris li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    border-bottom: 1px solid var(--linia);
+}
+
+.progres progress {
+    width: 100%;
+    height: 12px;
+    accent-color: var(--placa);
+}
+
+.flotant {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    z-index: 50;
+    width: max-content;
+    max-width: min(92vw, 480px);
+    transform: translateX(-50%);
+    font: 500 15px/1.4 "Archivo", Arial, sans-serif;
+    border: 1px solid currentColor;
+}
+
+.missatge-espera {
+    background: var(--paper, #ffffff);
+    color: #16232b;
+}
+
+button:disabled {
+    cursor: default;
+}
+
+.boto-acces:disabled,
+.formulari button[type="submit"]:disabled {
+    opacity: 0.65;
+}
+
+/* ==================== Tauleta i mòbil ==================== */
+
+@media (max-width: 1100px) {
+    :root {
+        --marge: 18px;
+    }
+
+    .barra {
+        gap: 12px;
+    }
+
+    .boto,
+    .boto-barra {
+        min-height: 44px;
+    }
+
+    .boto-barra span {
+        display: none;
+    }
+
+    .boto-barra {
+        width: 44px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .fitxa {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .nomes-ordinador {
+        display: none !important;
+    }
+
+    .descarregues select {
+        flex: 1;
+        min-width: 110px;
+        margin: 0;
+    }
+
+    .descarregues .boto {
+        flex: 1 1 40%;
+    }
+
+    .filters-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Amb 16px, l'iPhone no fa zoom en entrar a un camp. */
+    select,
+    input:not([type="file"], [type="hidden"]) {
+        min-height: 44px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 900px) {
+    .marca span {
+        display: none;
+    }
+}
+
+/* ==================== Files convertides en targetes ==================== */
+/*
+ * js/components.js posa la classe «en-targetes» a les taules quan la pantalla és massa estreta,
+ * i a cada cel·la el títol de la seva columna (data-titol) i el paper que hi fa (data-paper).
+ */
+
+/* Mentre no és una targeta, la taula es desplaça de costat sense eixamplar la pàgina. */
+@media (max-width: 1100px) {
+    .taula-ampla {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+.en-targetes {
+    display: block;
+    overflow: visible;
+}
+
+.en-targetes thead,
+.en-targetes colgroup {
+    display: none;
+}
+
+.en-targetes tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+    gap: 12px;
+}
+
+.en-targetes tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 9px 14px;
+    padding: 13px 14px 0;
+    border: 1px solid var(--linia);
+    border-top: 3px solid var(--placa);
+    border-radius: 6px;
+}
+
+.en-targetes tbody :is(td, th) {
+    display: block;
+    padding: 0;
+    border: 0;
+    font-size: 15px;
+    font-stretch: 100%;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.en-targetes tbody tr:hover td:not(.resum-highlight) {
+    background-color: transparent;
+}
+
+.en-targetes td::before {
+    content: attr(data-titol);
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--tinta-suau);
+}
+
+.en-targetes tbody td.cella-buida {
+    display: none;
+}
+
+.en-targetes td:is([data-paper="ample"], [data-paper="titol"]) {
+    grid-column: 1 / -1;
+}
+
+.en-targetes tbody td[data-paper="titol"] {
+    order: -2;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.en-targetes tbody td[data-paper="destacat"] {
+    order: -1;
+    grid-column: 1 / -1;
+    font-size: 1.3rem;
+    font-weight: 650;
+    line-height: 1.2;
+}
+
+.en-targetes tbody td.saldo {
+    font-size: 1.2rem;
+}
+
+.en-targetes td:is([data-paper="titol"], [data-paper="destacat"], [data-paper="fitxer"], [data-paper="accions"])::before {
+    display: none;
+}
+
+/* Peu de la targeta: el fitxer a l'esquerra i les accions a la dreta, a la mateixa línia. */
+.en-targetes td:is([data-paper="fitxer"], [data-paper="accions"]) {
+    align-self: center;
+    margin-bottom: 5px;
+}
+
+.en-targetes td[data-paper="fitxer"] {
+    order: 1;
+    grid-column: 1;
+}
+
+.en-targetes td[data-paper="accions"] {
+    order: 2;
+    grid-column: 1 / -1;
+    justify-self: end;
+}
+
+.en-targetes td[data-paper="fitxer"] + td[data-paper="accions"] {
+    grid-column: 2;
+}
+
+.en-targetes td[data-paper="fitxer"] .table-actions {
+    margin-left: -12px;
+}
+
+.en-targetes td[data-paper="accions"] .table-actions {
+    margin-right: -12px;
+}
+
+.en-targetes .accio {
+    width: 44px;
+    height: 44px;
+}
+
+.en-targetes .accio .icona {
+    width: 22px;
+    height: 22px;
+}
+
+.en-targetes .transaccio-ressaltada {
+    background: var(--destacat);
+    box-shadow: 0 0 0 3px #e0a32e;
+}
+
+.en-targetes .transaccio-ressaltada td {
+    animation: none;
+}
+
+/* Resum de l'immoble: el període i el net, a la primera línia de la targeta. */
+.taula-resum.en-targetes tr {
+    padding-bottom: 12px;
+    gap: 7px 14px;
+}
+
+.taula-resum.en-targetes tbody th {
+    order: -2;
+    align-self: center;
+}
+
+.taula-resum.en-targetes tbody td {
+    font-size: 14px;
+}
+
+.taula-resum.en-targetes tbody td[data-paper="destacat"] {
+    grid-column: 2;
+    justify-self: start;
+    padding: 3px 8px;
+    margin-left: -8px;
+    font-size: 16px;
+    border-radius: 4px;
+}
+
+.taula-resum.en-targetes td[data-paper="destacat"]::before {
+    display: inline;
+    margin-right: 7px;
+}
+
+/* ==================== Mòbil ==================== */
+
+@media (max-width: 700px) {
+    :root {
+        --marge: 12px;
+        --alt-menu: calc(60px + env(safe-area-inset-bottom));
+    }
+
+    .barra {
+        min-height: 52px;
+        padding-top: env(safe-area-inset-top);
+    }
+
+    .marca span {
+        display: inline;
+        line-height: 1.2;
+    }
+
+    .usuari {
+        gap: 0;
+        margin-right: -8px;
+    }
+
+    /* El menú passa a sota, a l'abast del polze. */
+    .navegacio {
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 30;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        height: var(--alt-menu);
+        padding-bottom: env(safe-area-inset-bottom);
+        background: var(--paper);
+        border-top: 1px solid var(--linia);
+    }
+
+    .navegacio a {
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+        padding: 0;
+        font-size: 13px;
+        line-height: 1.2;
+        border-bottom: 0;
+    }
+
+    .navegacio a .icona {
+        width: 23px;
+        height: 23px;
+    }
+
+    .navegacio a[aria-current] {
+        border-top-color: var(--placa);
+    }
+
+    body:not(.pagina-acces) {
+        padding-bottom: var(--alt-menu);
+    }
+
+    .flotant {
+        bottom: calc(76px + env(safe-area-inset-bottom));
+    }
+
+    .placa {
+        margin-top: 12px;
+        padding: 18px 20px 20px;
+    }
+
+    .main-content {
+        padding-top: 12px;
+        padding-bottom: 18px;
+    }
+
+    .panell {
+        padding: 16px 14px;
+    }
+
+    .pila,
+    .fitxa,
+    .portada {
+        gap: 12px;
+    }
+
+    .portada {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .porta img {
+        aspect-ratio: 2.5 / 1;
+    }
+
+    .porta-nom {
+        padding: 15px 20px 17px;
+        font-size: 1.2rem;
+    }
+
+    .menus h2,
+    .menus > .boto,
+    .menus2,
+    .menus2 .boto-principal {
+        flex: 1 1 100%;
+    }
+
+    .menus2 select {
+        flex: 1 1 calc(100% - 60px);
+    }
+
+    .menus2 .boto:not(.boto-principal) {
+        flex: 1;
+        padding-inline: 8px;
+    }
+
+    .filters-panel {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 14px;
+    }
+
+    .formulari {
+        gap: 14px;
+    }
+
+    .formulari :is(.tipus_operacio, .info) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        grid-auto-flow: row;
+    }
+
+    .formulari :is(.tipus_operacio, .info) label:not(:first-child) {
+        margin-top: 9px;
+    }
+
+    .formulari button[type="submit"] {
+        width: 100%;
+    }
+
+    /* Resum del compte: la taula cap si s'estreny. */
+    .taula-resum-banc :is(th, td) {
+        padding: 8px 4px;
+        font-size: 13px;
+        font-stretch: 85%;
+    }
+
+    .taula-resum-banc td.num {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+    }
+}
+
+@media print {
+    .barra,
+    .menus2,
+    .animacio-filtre,
+    [data-paper="accions"] {
+        display: none !important;
+    }
+}
