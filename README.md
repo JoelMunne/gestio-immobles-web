@@ -9,6 +9,7 @@ Aplicació per portar els ingressos, despeses, llogaters i documents d'uns immob
 - Tot es xifra al navegador amb AES-256-GCM abans de pujar-ho. GitHub només guarda contingut il·legible.
 - La clau de les dades és aleatòria. Cada usuari en té una còpia xifrada amb la seva contrasenya (PBKDF2-SHA-256, un milió de voltes).
 - Per entrar cal un dispositiu connectat (que té el token del repositori privat) **i** un usuari i contrasenya.
+- Les contrasenyes poden ser curtes (mínim 4 caràcters). Com més curtes, més depèn la seguretat que ningú més tingui accés al repositori de dades ni a un dispositiu connectat.
 - La sessió es tanca en tancar la pestanya o al cap d'una hora sense fer res.
 
 El que convé saber:

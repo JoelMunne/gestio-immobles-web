@@ -6,13 +6,14 @@
  *
  *     contrasenya --PBKDF2--> clau de l'usuari --obre--> clau de les dades --obre--> dades
  *
- * Aquestes còpies són a cofre.json, al repositori privat. Sense cap contrasenya vàlida no hi
- * ha manera de recuperar les dades.
+ * Aquestes còpies són a cofre.json, al repositori privat. Sense cap contrasenya vàlida no es
+ * poden obrir les dades. Una contrasenya curta, però, es pot acabar endevinant provant-les
+ * totes: llavors el que protegeix les dades és que ningú més tingui accés al repositori.
  */
 import { aBase64, deBase64, Avis } from './util.js';
 
 const VOLTES = 1_000_000;
-export const CONTRASENYA_MINIM = 12;
+export const CONTRASENYA_MINIM = 4;
 const text = new TextEncoder();
 
 const aleatori = (n) => crypto.getRandomValues(new Uint8Array(n));
@@ -50,7 +51,6 @@ export async function desxifra(clau, bytes, lloc) {
 
 export function problemaContrasenya(contrasenya, nom = '') {
     if ([...contrasenya].length < CONTRASENYA_MINIM) return `La contrasenya ha de tenir com a mínim ${CONTRASENYA_MINIM} caràcters.`;
-    if (new Set(contrasenya).size < 6) return 'La contrasenya repeteix massa els mateixos caràcters.';
     if (nom && contrasenya.toLowerCase().includes(nom.toLowerCase())) return "La contrasenya no pot contenir el nom d'usuari.";
     return null;
 }
